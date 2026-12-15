@@ -1,0 +1,116 @@
+; Pure Kotoba S-form Companion Ontology for cloud-itonami/app-itonami-cloud-itonami-isco-7535
+; Conforms to kotoba/oac/v1 S-form (zero EDN reader tags, Data != Authority).
+; Primary executable OSDK SSOT: osdk/ontology.mts + osdk/runtime.mts
+
+(ontology cloud.itonami.tanneryschedulinglogisticscoordination.ontology
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:status :active-companion)
+  (:as-of "2026-12-15")
+  (:authority "cloud-itonami/app-itonami-cloud-itonami-isco-7535")
+  (:iri-base "https://itonami.cloud/ns/tannery-scheduling-logistics-coordination#")
+
+  (class :tannery-scheduling-logistics-coordination/CrewMember
+    (:extends [:kotoba/Resource])
+    (:implements [:tannery-scheduling-logistics-coordination/DomainGovernedArtifact])
+    (:primary-key :tannery-scheduling-logistics-coordination/entityId)
+    (:required [:tannery-scheduling-logistics-coordination/entityId :tannery-scheduling-logistics-coordination/givenName :tannery-scheduling-logistics-coordination/familyName :tannery-scheduling-logistics-coordination/iscoCode :tannery-scheduling-logistics-coordination/hireDate :tannery-scheduling-logistics-coordination/activeStatus])
+    (:invariant "Every pipeline transition must produce exactly one AuditLedgerEntry; no stage may be skipped.")
+    (:meaning "State-graph actor orchestrating the intake-advise-govern-decide-commit pipeline for tannery scheduling."))
+
+  (class :tannery-scheduling-logistics-coordination/PeltBatch
+    (:extends [:kotoba/Resource])
+    (:implements [:tannery-scheduling-logistics-coordination/DomainGovernedArtifact])
+    (:primary-key :tannery-scheduling-logistics-coordination/entityId)
+    (:required [:tannery-scheduling-logistics-coordination/entityId :tannery-scheduling-logistics-coordination/batchCode :tannery-scheduling-logistics-coordination/originSupplier :tannery-scheduling-logistics-coordination/peltCount :tannery-scheduling-logistics-coordination/receivedAt :tannery-scheduling-logistics-coordination/qualityGrade])
+    (:invariant "A GovernorDecision with hardHold=true must block downstream ProcessingTask completion until human approval.")
+    (:meaning "Independent governor that gates decisions and enforces hard-hold and escalation policies."))
+
+  (class :tannery-scheduling-logistics-coordination/ProcessingTask
+    (:extends [:kotoba/Resource])
+    (:implements [:tannery-scheduling-logistics-coordination/DomainGovernedArtifact])
+    (:primary-key :tannery-scheduling-logistics-coordination/entityId)
+    (:required [:tannery-scheduling-logistics-coordination/entityId :tannery-scheduling-logistics-coordination/taskType :tannery-scheduling-logistics-coordination/estimatedHours :tannery-scheduling-logistics-coordination/scheduledStart :tannery-scheduling-logistics-coordination/scheduledEnd :tannery-scheduling-logistics-coordination/completedFlag])
+    (:invariant "Advisor recommendations must not exceed total available crew hours for the scheduled shift.")
+    (:meaning "Advisor node that recommends task assignments and resource allocation based on crew availability and pelt batch status."))
+
+  (class :tannery-scheduling-logistics-coordination/SupplyOrder
+    (:extends [:kotoba/Resource])
+    (:implements [:tannery-scheduling-logistics-coordination/DomainGovernedArtifact])
+    (:primary-key :tannery-scheduling-logistics-coordination/entityId)
+    (:required [:tannery-scheduling-logistics-coordination/entityId :tannery-scheduling-logistics-coordination/orderNumber :tannery-scheduling-logistics-coordination/supplierName :tannery-scheduling-logistics-coordination/totalCost :tannery-scheduling-logistics-coordination/orderedAt :tannery-scheduling-logistics-coordination/fulfilledFlag])
+    (:invariant "A PeltBatch with qualityGrade below minimum threshold must be flagged before entering processing.")
+    (:meaning "Validates incoming PeltBatch records against quality grades and supplier specifications."))
+
+  (class :tannery-scheduling-logistics-coordination/GovernorDecision
+    (:extends [:kotoba/Resource])
+    (:implements [:tannery-scheduling-logistics-coordination/DomainGovernedArtifact])
+    (:primary-key :tannery-scheduling-logistics-coordination/entityId)
+    (:required [:tannery-scheduling-logistics-coordination/entityId :tannery-scheduling-logistics-coordination/decisionCode :tannery-scheduling-logistics-coordination/rationale :tannery-scheduling-logistics-coordination/decidedAt :tannery-scheduling-logistics-coordination/hardHold :tannery-scheduling-logistics-coordination/escalatedFlag])
+    (:invariant "A SupplyOrder cannot be marked fulfilledFlag=true unless at least one associated PeltBatch has been received.")
+    (:meaning "Reconciles SupplyOrder fulfillment status against received PeltBatch records."))
+
+  (class :tannery-scheduling-logistics-coordination/AuditLedgerEntry
+    (:extends [:kotoba/Resource])
+    (:implements [:tannery-scheduling-logistics-coordination/DomainGovernedArtifact])
+    (:primary-key :tannery-scheduling-logistics-coordination/entityId)
+    (:required [:tannery-scheduling-logistics-coordination/entityId :tannery-scheduling-logistics-coordination/pipelineStage :tannery-scheduling-logistics-coordination/actorId :tannery-scheduling-logistics-coordination/recordedAt :tannery-scheduling-logistics-coordination/okFlag :tannery-scheduling-logistics-coordination/payloadHash])
+    (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
+    (:meaning "An immutable audit record capturing state transitions in the tannery coordination actor pipeline."))
+
+  (relation :tannery-scheduling-logistics-coordination/assignedProcessingTask
+    (:from :tannery-scheduling-logistics-coordination/CrewMember)
+    (:to :tannery-scheduling-logistics-coordination/ProcessingTask)
+    (:foreign-key :tannery-scheduling-logistics-coordination/entityId))
+
+  (relation :tannery-scheduling-logistics-coordination/containsPeltBatch
+    (:from :tannery-scheduling-logistics-coordination/SupplyOrder)
+    (:to :tannery-scheduling-logistics-coordination/PeltBatch)
+    (:foreign-key :tannery-scheduling-logistics-coordination/entityId))
+
+  (relation :tannery-scheduling-logistics-coordination/governedDecision
+    (:from :tannery-scheduling-logistics-coordination/ProcessingTask)
+    (:to :tannery-scheduling-logistics-coordination/GovernorDecision)
+    (:foreign-key :tannery-scheduling-logistics-coordination/entityId))
+
+  (relation :tannery-scheduling-logistics-coordination/loggedAuditEntry
+    (:from :tannery-scheduling-logistics-coordination/GovernorDecision)
+    (:to :tannery-scheduling-logistics-coordination/AuditLedgerEntry)
+    (:foreign-key :tannery-scheduling-logistics-coordination/entityId))
+
+  (relation :tannery-scheduling-logistics-coordination/suppliedPeltBatch
+    (:from :tannery-scheduling-logistics-coordination/PeltBatch)
+    (:to :tannery-scheduling-logistics-coordination/ProcessingTask)
+    (:foreign-key :tannery-scheduling-logistics-coordination/entityId))
+
+  (action :tannery-scheduling-logistics-coordination/register-crew-member
+    (:target :tannery-scheduling-logistics-coordination/CrewMember)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Create a new crew member record with ISCO-08 7535 occupation coding and set initial active status."))
+
+  (action :tannery-scheduling-logistics-coordination/schedule-processing-task
+    (:target :tannery-scheduling-logistics-coordination/ProcessingTask)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Assign a processing task to a crew member with estimated hours and scheduled start/end times."))
+
+  (action :tannery-scheduling-logistics-coordination/place-supply-order
+    (:target :tannery-scheduling-logistics-coordination/SupplyOrder)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Create a new supply order with supplier details, cost, and fulfillment tracking."))
+
+  (action :tannery-scheduling-logistics-coordination/record-governor-decision
+    (:target :tannery-scheduling-logistics-coordination/GovernorDecision)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Log a governor decision (approve, escalate, hold, or reject) with rationale and hard-hold flag."))
+
+  (action :tannery-scheduling-logistics-coordination/append-audit-entry
+    (:target :tannery-scheduling-logistics-coordination/AuditLedgerEntry)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Append an immutable audit ledger entry capturing a pipeline stage transition with payload hash."))
+
+)
