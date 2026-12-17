@@ -1,22 +1,16 @@
-export {
-  appendAuditEntry,
-  placeSupplyOrder,
-  recordGovernorDecision,
-  registerCrewMember,
-  scheduleProcessingTask,
-} from './ontology/actions.js';
+export { confirmTaxonomyScheme, recordCrosswalkEdge, registerConceptNode } from './ontology/actions.js';
 export * as $Actions from './ontology/actions.js';
 export {} from './ontology/agents.js';
 export * as $Agents from './ontology/agents.js';
 export { DomainGovernedArtifact } from './ontology/interfaces.js';
 export * as $Interfaces from './ontology/interfaces.js';
 export {
-  AuditLedgerEntry,
-  CrewMember,
-  GovernorDecision,
-  PeltBatch,
-  ProcessingTask,
-  SupplyOrder,
+  RepositoryAnchor,
+  Isco7535ConceptNode,
+  Isco7535CrosswalkEdge,
+  Isco7535Receipt,
+  Isco7535SchemeEntry,
+  BunruiTaikeiScheme,
 } from './ontology/objects.js';
 export * as $Objects from './ontology/objects.js';
 export {} from './ontology/queries.js';

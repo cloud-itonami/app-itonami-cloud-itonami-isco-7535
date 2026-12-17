@@ -1,8 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { SupplyOrder } from './SupplyOrder.js';
-import type { ProcessingTask } from './ProcessingTask.js';
+import type { Isco7535ConceptNode } from './Isco7535ConceptNode.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -16,33 +15,40 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace PeltBatch {
+export namespace Isco7535CrosswalkEdge {
   export type PropertyKeys =
-    | 'batchCode'
+    | 'canonicalTargetId'
+    | 'conceptNodeId'
     | 'createdAt'
+    | 'crosswalkEdgeId'
     | 'egressPermitted'
-    | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'originSupplier'
-    | 'peltCount'
-    | 'qualityGrade'
-    | 'receivedAt'
+    | 'mappingRelation'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'targetConceptCode'
+    | 'targetSchemeCode'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly processingTasks: ProcessingTask.ObjectSet;
-    readonly sourceSupplyOrder: $SingleLinkAccessor<SupplyOrder>;
+    readonly sourceConcept: $SingleLinkAccessor<Isco7535ConceptNode>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'BatchCode'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly batchCode: $PropType['string'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ConceptNodeId'
+     */
+    readonly conceptNodeId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -52,15 +58,15 @@ export namespace PeltBatch {
     /**
      *   property status: active
      *
-     *   display name: 'EgressPermitted'
+     *   display name: 'CrosswalkEdgeId'
      */
-    readonly egressPermitted: $PropType['boolean'] | undefined;
+    readonly crosswalkEdgeId: $PropType['string'];
     /**
      *   property status: active
      *
-     *   display name: 'EntityId'
+     *   display name: 'EgressPermitted'
      */
-    readonly entityId: $PropType['string'];
+    readonly egressPermitted: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
@@ -76,27 +82,33 @@ export namespace PeltBatch {
     /**
      *   property status: active
      *
-     *   display name: 'OriginSupplier'
+     *   display name: 'MappingRelation'
      */
-    readonly originSupplier: $PropType['string'] | undefined;
+    readonly mappingRelation: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'PeltCount'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly peltCount: $PropType['integer'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'QualityGrade'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly qualityGrade: $PropType['string'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ReceivedAt'
+     *   display name: 'TargetConceptCode'
      */
-    readonly receivedAt: $PropType['timestamp'] | undefined;
+    readonly targetConceptCode: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'TargetSchemeCode'
+     */
+    readonly targetSchemeCode: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -112,35 +124,35 @@ export namespace PeltBatch {
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<PeltBatch, PeltBatch.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Isco7535CrosswalkEdge, Isco7535CrosswalkEdge.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof PeltBatch.Props = keyof PeltBatch.Props,
-  > = $Osdk.Instance<PeltBatch, OPTIONS, K>;
+    K extends keyof Isco7535CrosswalkEdge.Props = keyof Isco7535CrosswalkEdge.Props,
+  > = $Osdk.Instance<Isco7535CrosswalkEdge, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof PeltBatch.Props = keyof PeltBatch.Props,
+    K extends keyof Isco7535CrosswalkEdge.Props = keyof Isco7535CrosswalkEdge.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface PeltBatch extends $ObjectTypeDefinition {
+export interface Isco7535CrosswalkEdge extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'PeltBatch';
-  primaryKeyApiName: 'entityId';
+  apiName: 'Isco7535CrosswalkEdge';
+  primaryKeyApiName: 'crosswalkEdgeId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: PeltBatch.ObjectSet;
-    props: PeltBatch.Props;
-    linksType: PeltBatch.Links;
-    strictProps: PeltBatch.StrictProps;
-    requiredProps: 'entityId';
-    apiName: 'PeltBatch';
-    description: 'A batch of raw or processed pelts moving through the tannery scheduling pipeline.';
-    displayName: 'Pelt Batch';
+    objectSet: Isco7535CrosswalkEdge.ObjectSet;
+    props: Isco7535CrosswalkEdge.Props;
+    linksType: Isco7535CrosswalkEdge.Links;
+    strictProps: Isco7535CrosswalkEdge.StrictProps;
+    requiredProps: 'crosswalkEdgeId';
+    apiName: 'Isco7535CrosswalkEdge';
+    description: 'Deterministic typed crosswalk link connecting ISCO-7535 concepts to external registries.';
+    displayName: 'ISCO-7535 Crosswalk Edge';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -148,25 +160,30 @@ export interface PeltBatch extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      processingTasks: $ObjectMetadata.Link<ProcessingTask, true>;
-      sourceSupplyOrder: $ObjectMetadata.Link<SupplyOrder, false>;
+      sourceConcept: $ObjectMetadata.Link<Isco7535ConceptNode, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'entityId';
+    primaryKeyApiName: 'crosswalkEdgeId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'BatchCode'
+       *   display name: 'CanonicalTargetId'
        */
-      batchCode: $PropertyDef<'string', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ConceptNodeId'
+       */
+      conceptNodeId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -176,15 +193,15 @@ export interface PeltBatch extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'EgressPermitted'
+       *   display name: 'CrosswalkEdgeId'
        */
-      egressPermitted: $PropertyDef<'boolean', 'nullable', 'single'>;
+      crosswalkEdgeId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'EntityId'
+       *   display name: 'EgressPermitted'
        */
-      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      egressPermitted: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -200,27 +217,33 @@ export interface PeltBatch extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'OriginSupplier'
+       *   display name: 'MappingRelation'
        */
-      originSupplier: $PropertyDef<'string', 'nullable', 'single'>;
+      mappingRelation: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'PeltCount'
+       *   display name: 'OntologyVerificationState'
        */
-      peltCount: $PropertyDef<'integer', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'QualityGrade'
+       *   display name: 'RepositoryAnchorId'
        */
-      qualityGrade: $PropertyDef<'string', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ReceivedAt'
+       *   display name: 'TargetConceptCode'
        */
-      receivedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      targetConceptCode: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'TargetSchemeCode'
+       */
+      targetSchemeCode: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -234,21 +257,21 @@ export interface PeltBatch extends $ObjectTypeDefinition {
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
     };
-    rid: 'ri.PeltBatch';
+    rid: 'ri.Isco7535CrosswalkEdge';
     status: 'ACTIVE';
-    titleProperty: 'entityId';
+    titleProperty: 'crosswalkEdgeId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const PeltBatch = {
+export const Isco7535CrosswalkEdge = {
   type: 'object',
-  apiName: 'PeltBatch',
+  apiName: 'Isco7535CrosswalkEdge',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'entityId',
+  primaryKeyApiName: 'crosswalkEdgeId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.PeltBatch',
+    rid: 'ri.Isco7535CrosswalkEdge',
   },
-} satisfies PeltBatch & { internalDoNotUseMetadata: { rid: string } } as PeltBatch;
+} satisfies Isco7535CrosswalkEdge & { internalDoNotUseMetadata: { rid: string } } as Isco7535CrosswalkEdge;
